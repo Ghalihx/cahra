@@ -25,11 +25,17 @@ NEGATED_POSITIVE = {
     "tidak ramah": "Negatif",
     "tidak menarik": "Negatif",
     "tidak mudah": "Negatif",
+    "tidak maju": "Negatif",
+    "tidak terawat": "Negatif",
+    "tidak layak": "Negatif",
     "kurang bersih": "Negatif",
     "kurang bagus": "Negatif",
     "kurang nyaman": "Negatif",
     "kurang aman": "Negatif",
     "kurang ramah": "Negatif",
+    "kurang maju": "Negatif",
+    "kurang terawat": "Negatif",
+    "kurang layak": "Negatif",
 }
 
 NEGATED_NEGATIVE = {

@@ -51,7 +51,12 @@ positive_words = [
     "ramah", "murah", "puas",
     "menarik", "mudah",
     "senyum", "senang", "suka", "cinta",
-    "tertawa", "keren", "kagum", "terima kasih"
+    "keren", "kagum", "terima kasih",
+    "mantap", "cakep", "seru", "adem",
+    "sejuk", "asri", "syahdu", "juara",
+    "oke", "enak", "top", "terbaik",
+    "memukau", "mengagumkan", "luar biasa",
+    "menghibur", "mulus", "rapi", "recommended"
 ]
 
 negative_words = [
@@ -59,8 +64,19 @@ negative_words = [
     "mahal", "macet", "bahaya",
     "rusak", "sesak", "kecewa",
     "sedih", "menangis", "marah", "takut",
-    "buruk", "jijik"
+    "buruk", "jijik",
+    "ancur", "hancur", "parah", "jelek",
+    "males", "malas", "preman", "pungli",
+    "berlubang", "lubang", "becek", "kumuh",
+    "jorok", "gelap", "angker", "seram",
+    "rawan", "banjir", "longsor", "rugi",
+    "kapok", "bosan", "zonk", "ekstrim",
+    "ekstrem", "licin", "ngerusak", "merusak",
+    "sempit", "terjal", "curam", "berbahaya",
+    "lelah", "capek", "payah", "serakah"
 ]
+
+NEGATION_PREFIXES = ("tidak", "kurang", "bukan", "belum", "jangan")
 
 
 # ============================================================
@@ -101,18 +117,40 @@ def detect_aspects(clause):
 # SENTIMEN PER KLAUSA
 # ============================================================
 
-def detect_sentiment(clause):
-    positive_score = sum(
-        1
-        for word in positive_words
-        if word in clause
-    )
+def _has_term(clause, term):
+    return re.search(rf"\b{re.escape(term)}\b", clause) is not None
 
-    negative_score = sum(
-        1
-        for word in negative_words
-        if word in clause
-    )
+
+def detect_sentiment(clause):
+    positive_score = 0
+    negative_score = 0
+
+    for word in positive_words:
+        if _has_term(clause, word):
+            # Cek apakah kata positif didahului negasi (mis. "tidak bagus", "kurang nyaman")
+            negated = any(
+                re.search(rf"\b{neg}\s+{re.escape(word)}\b", clause)
+                for neg in NEGATION_PREFIXES
+            )
+            if negated:
+                negative_score += 1
+            else:
+                positive_score += 1
+
+    for word in negative_words:
+        if _has_term(clause, word):
+            negated = any(
+                re.search(rf"\b{neg}\s+{re.escape(word)}\b", clause)
+                for neg in NEGATION_PREFIXES
+            )
+            if negated:
+                positive_score += 1
+            else:
+                negative_score += 1
+
+    # Frasa negasi umum di luar kamus positif (mis. "kurang maju")
+    if re.search(r"\b(?:tidak|kurang)\s+maju\b", clause):
+        negative_score += 1
 
     if positive_score > negative_score:
         return "Positif"
