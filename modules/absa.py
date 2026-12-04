@@ -152,6 +152,10 @@ def detect_sentiment(clause):
     if re.search(r"\b(?:tidak|kurang)\s+maju\b", clause):
         negative_score += 1
 
+    # Kalimat tanya tanpa keluhan negatif biasanya bersifat informatif (Netral)
+    if "?" in clause and negative_score == 0:
+        return "Netral"
+
     if positive_score > negative_score:
         return "Positif"
     elif negative_score > positive_score:

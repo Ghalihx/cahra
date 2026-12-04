@@ -21,7 +21,7 @@ from modules.xai import (
     explain_dataset_decisions,
 )
 
-APP_VERSION = "1.1.0"
+APP_VERSION = "1.1.1"
 
 
 def _load_local_env():

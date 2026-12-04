@@ -39,7 +39,7 @@ SLANG = {
     "kesana": "ke sana", "kesitu": "ke situ", "nyampe": "sampai",
     "sampe": "sampai", "ampe": "sampai", "mantul": "mantap",
     "rekomen": "rekomendasi", "recommend": "rekomendasi",
-    "recommended": "rekomendasi",
+    "recommended": "rekomendasi", "muacet": "macet",
 }
 
 
