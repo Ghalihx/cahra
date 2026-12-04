@@ -21,6 +21,8 @@ from modules.xai import (
     explain_dataset_decisions,
 )
 
+APP_VERSION = "1.1.0"
+
 
 def _load_local_env():
     env_file = os.path.join(os.path.dirname(__file__), ".env")
